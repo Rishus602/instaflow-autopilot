@@ -24,8 +24,8 @@ describe("viral-engine", () => {
     expect(posts).toHaveLength(30);
     expect(posts[0].mediaType).toBe("REELS");
     expect(posts[0].status).toBe("scheduled");
-    expect(posts[0].script).toContain("LINK");
-    expect(posts[0].motionStyle).toContain("9:16");
+    expect(posts[0].script).toContain("0-3s");
+    expect(posts[0].motionStyle).toContain("Dark Noir");
     expect(posts[0].seoScore).toBeGreaterThanOrEqual(80);
   });
 

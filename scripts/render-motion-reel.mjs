@@ -55,13 +55,13 @@ async function fetchPexelsVideo(query, outPath) {
 
 function renderMotionMp4(post, outputMp4, brollPath) {
   const hookText = escapeDrawtext(post.hook || post.caption.split("\n")[0]);
-  const ctaText = escapeDrawtext("Comment LINK • Save karo baad me kaam aayega!");
-  const duration = 12;
+  const ctaText = escapeDrawtext("SACCHAI YA MYSTERY? Comment karo!");
+  const duration = 14;
 
-  // High-contrast dark aesthetic + top neon progress bar + bold white/yellow kinetic subtitles
+  // 3 AM FILES Dark Noir aesthetic: pitch black + cold mist/blue-amber drift + yellow/white kinetic hook
   const filterComplex = brollPath
-    ? `[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.16:contrast=1.12,drawbox=x=0:y=0:w='iw*(t/${duration})':h=14:color=#facc15@0.95:t=fill,drawtext=text='${hookText}':fontcolor=#facc15:fontsize=58:x=(w-text_w)/2:y='h*0.30+16*sin(t*2.4)':box=1:boxcolor=black@0.65:boxborderw=26,drawtext=text='${ctaText}':fontcolor=white:fontsize=40:x=(w-text_w)/2:y=h*0.76:box=1:boxcolor=#ec4899@0.85:boxborderw=18[v]`
-    : `color=c=#09090b:s=1080x1920:d=${duration}:r=30,geq=r='14+28*sin(2*PI*(X/1080+T*0.22))':g='10+20*cos(2*PI*(Y/1920+T*0.18))':b='42+65*sin(2*PI*(X/1080-Y/1920+T*0.25))',drawbox=x=0:y=0:w='iw*(t/${duration})':h=14:color=#facc15@0.95:t=fill,drawtext=text='${hookText}':fontcolor=#facc15:fontsize=58:x=(w-text_w)/2:y='h*0.32+18*sin(t*2.5)':box=1:boxcolor=black@0.55:boxborderw=26,drawtext=text='${ctaText}':fontcolor=white:fontsize=40:x=(w-text_w)/2:y=h*0.76:box=1:boxcolor=#ec4899@0.85:boxborderw=18[v]`;
+    ? `[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.24:contrast=1.18:saturation=0.72,drawbox=x=0:y=0:w='iw*(t/${duration})':h=12:color=#facc15@0.95:t=fill,drawtext=text='3 AM FILES':fontcolor=#94a3b8:fontsize=30:x=(w-text_w)/2:y=120,drawtext=text='${hookText}':fontcolor=#facc15:fontsize=58:x=(w-text_w)/2:y='h*0.36+12*sin(t*1.8)':box=1:boxcolor=black@0.72:boxborderw=26,drawtext=text='${ctaText}':fontcolor=white:fontsize=38:x=(w-text_w)/2:y=h*0.78:box=1:boxcolor=#7f1d1d@0.82:boxborderw=18[v]`
+    : `color=c=#07070a:s=1080x1920:d=${duration}:r=30,geq=r='8+16*sin(2*PI*(X/1080+T*0.14))':g='10+20*cos(2*PI*(Y/1920+T*0.12))':b='20+38*sin(2*PI*(X/1080-Y/1920+T*0.16))',drawbox=x=0:y=0:w='iw*(t/${duration})':h=12:color=#facc15@0.95:t=fill,drawtext=text='3 AM FILES':fontcolor=#94a3b8:fontsize=30:x=(w-text_w)/2:y=120,drawtext=text='${hookText}':fontcolor=#facc15:fontsize=58:x=(w-text_w)/2:y='h*0.36+12*sin(t*1.8)':box=1:boxcolor=black@0.65:boxborderw=26,drawtext=text='${ctaText}':fontcolor=white:fontsize=38:x=(w-text_w)/2:y=h*0.78:box=1:boxcolor=#7f1d1d@0.82:boxborderw=18[v]`;
 
   const args = brollPath
     ? [
