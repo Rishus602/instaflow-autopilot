@@ -55,13 +55,13 @@ async function fetchPexelsVideo(query, outPath) {
 
 function renderMotionMp4(post, outputMp4, brollPath) {
   const hookText = escapeDrawtext(post.hook || post.caption.split("\n")[0]);
-  const ctaText = escapeDrawtext("Save & Comment LINK for free setup");
-  const duration = 10;
+  const ctaText = escapeDrawtext("Comment LINK • Save karo baad me kaam aayega!");
+  const duration = 12;
 
-  // Animated progress bar at top + kinetic hook text + subtle motion
+  // High-contrast dark aesthetic + top neon progress bar + bold white/yellow kinetic subtitles
   const filterComplex = brollPath
-    ? `[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.12:contrast=1.08,drawbox=x=0:y=0:w='iw*(t/${duration})':h=12:color=#ec4899@0.95:t=fill,drawtext=text='${hookText}':fontcolor=white:fontsize=54:x=(w-text_w)/2:y='h*0.32+15*sin(t*2)':box=1:boxcolor=black@0.55:boxborderw=24,drawtext=text='${ctaText}':fontcolor=#f472b6:fontsize=38:x=(w-text_w)/2:y=h*0.78:box=1:boxcolor=black@0.6:boxborderw=16[v]`
-    : `color=c=#09090b:s=1080x1920:d=${duration}:r=30,geq=r='18+25*sin(2*PI*(X/1080+T*0.18))':g='12+18*cos(2*PI*(Y/1920+T*0.15))':b='48+55*sin(2*PI*(X/1080-Y/1920+T*0.2))',drawbox=x=0:y=0:w='iw*(t/${duration})':h=12:color=#ec4899@0.95:t=fill,drawtext=text='${hookText}':fontcolor=white:fontsize=56:x=(w-text_w)/2:y='h*0.35+18*sin(t*2.2)':box=1:boxcolor=black@0.45:boxborderw=24,drawtext=text='${ctaText}':fontcolor=#34d399:fontsize=38:x=(w-text_w)/2:y=h*0.78:box=1:boxcolor=black@0.5:boxborderw=16[v]`;
+    ? `[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.16:contrast=1.12,drawbox=x=0:y=0:w='iw*(t/${duration})':h=14:color=#facc15@0.95:t=fill,drawtext=text='${hookText}':fontcolor=#facc15:fontsize=58:x=(w-text_w)/2:y='h*0.30+16*sin(t*2.4)':box=1:boxcolor=black@0.65:boxborderw=26,drawtext=text='${ctaText}':fontcolor=white:fontsize=40:x=(w-text_w)/2:y=h*0.76:box=1:boxcolor=#ec4899@0.85:boxborderw=18[v]`
+    : `color=c=#09090b:s=1080x1920:d=${duration}:r=30,geq=r='14+28*sin(2*PI*(X/1080+T*0.22))':g='10+20*cos(2*PI*(Y/1920+T*0.18))':b='42+65*sin(2*PI*(X/1080-Y/1920+T*0.25))',drawbox=x=0:y=0:w='iw*(t/${duration})':h=14:color=#facc15@0.95:t=fill,drawtext=text='${hookText}':fontcolor=#facc15:fontsize=58:x=(w-text_w)/2:y='h*0.32+18*sin(t*2.5)':box=1:boxcolor=black@0.55:boxborderw=26,drawtext=text='${ctaText}':fontcolor=white:fontsize=40:x=(w-text_w)/2:y=h*0.76:box=1:boxcolor=#ec4899@0.85:boxborderw=18[v]`;
 
   const args = brollPath
     ? [
