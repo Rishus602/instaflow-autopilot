@@ -1,0 +1,36 @@
+name: 24/7 Free Instagram Reels Autopilot & Motion Renderer
+
+on:
+  schedule:
+    # Runs every 15 minutes 24/7 on GitHub's free tier (even when your laptop is off)
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run-autopilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Render Pending 9:16 Motion Reels & Upload to Supabase
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: node scripts/render-motion-reel.mjs
+
+      - name: Publish Due Reels, Analyze Performance & Replenish Queue
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/cron/publish"
