@@ -13,6 +13,7 @@ const APP_URL = (process.env.APP_URL || "http://localhost:3000").replace(/\/+$/,
 const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/+$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const PEXELS_API_KEY = process.env.PEXELS_API_KEY || "";
+const PIXABAY_API_KEY = process.env.PIXABAY_API_KEY || "";
 const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || "";
 const ELEVENLABS_VOICE_ID =
   process.env.ELEVENLABS_VOICE_ID || "pNInz6obpgDQGcFmaJgB";
@@ -35,6 +36,44 @@ function escapeDrawtext(text) {
     .replace(/,/g, "\\,")
     .replace(/\n/g, " ")
     .slice(0, 68);
+}
+
+async function fetchPixabayLiveClips(query, outDir, count = 4) {
+  const url = `https://pixabay.com/api/videos/?key=${encodeURIComponent(
+    PIXABAY_API_KEY
+  )}&q=${encodeURIComponent(query)}&per_page=${Math.max(count * 3, 12)}&safesearch=true`;
+
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Pixabay API error (${res.status}): ${await res.text()}`);
+  const data = await res.json();
+
+  const clips = [];
+  for (const hit of data.hits || []) {
+    if (clips.length >= count) break;
+    const mp4Url = hit.videos?.medium?.url || hit.videos?.large?.url || hit.videos?.small?.url;
+    if (!mp4Url) continue;
+
+    const clipRes = await fetch(mp4Url);
+    if (!clipRes.ok) continue;
+    const filePath = path.join(outDir, `clip_${clips.length + 1}.mp4`);
+    fs.writeFileSync(filePath, Buffer.from(await clipRes.arrayBuffer()));
+    clips.push(filePath);
+  }
+
+  if (clips.length === 0) {
+    throw new Error(`No live-action clips found on Pixabay for "${query}"`);
+  }
+  return clips;
+}
+
+async function fetchLiveClips(query, outDir, count = 4) {
+  if (PIXABAY_API_KEY) {
+    return fetchPixabayLiveClips(query, outDir, count);
+  }
+  if (PEXELS_API_KEY) {
+    return fetchPexelsLiveClips(query, outDir, count);
+  }
+  throw new Error("Missing PIXABAY_API_KEY (free at https://pixabay.com/api/docs/)");
 }
 
 async function fetchPexelsLiveClips(query, outDir, count = 4) {
@@ -216,9 +255,9 @@ async function uploadToSupabase(filePath, fileName) {
 }
 
 async function main() {
-  if (!PEXELS_API_KEY || !ELEVENLABS_API_KEY) {
+  if ((!PIXABAY_API_KEY && !PEXELS_API_KEY) || !ELEVENLABS_API_KEY) {
     console.log(
-      "[LiveActionReel] Skipping: add PEXELS_API_KEY and ELEVENLABS_API_KEY secrets to enable live-action multi-clip Reels with human voice."
+      "[LiveActionReel] Skipping: add PIXABAY_API_KEY (or PEXELS_API_KEY) and ELEVENLABS_API_KEY secrets to enable live-action multi-clip Reels with human voice."
     );
     return;
   }
@@ -249,7 +288,7 @@ async function main() {
 
     const query = post.videoSearchQuery || post.theme || "person walking city night";
     const narration = post.caption || post.hook || "";
-    const clips = await fetchPexelsLiveClips(query, workDir, 4);
+    const clips = await fetchLiveClips(query, workDir, 4);
     const voiceMp3 = await generateHumanVoice(
       narration,
       path.join(workDir, "voice.mp3")
