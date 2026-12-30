@@ -1,0 +1,15 @@
+{
+  "id": "midnight_desk",
+  "displayName": "Cozy Midnight Creator Desk",
+  "type": "indoor",
+  "version": "1.0.0",
+  "locked": true,
+  "desk": { "size": [6.2, 0.24, 2.6], "color": "#6b442b", "roughness": 0.72 },
+  "window": {
+    "size": [6.8, 5.2],
+    "skyStops": ["#17143a", "#4c2263", "#c0566b", "#f59e0b"],
+    "bokehOrbCount": 24,
+    "bokehPalette": ["#fbbf24", "#fde68a", "#fb7185", "#a78bfa", "#38bdf8"]
+  },
+  "props": ["ceramic_coffee_mug", "mini_laptop_monitor", "brass_desk_lamp"]
+}

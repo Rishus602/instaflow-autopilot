@@ -1,0 +1,27 @@
+{
+  "episodeId": "ep01_wrong_text",
+  "series": "ROOMMATE.EXE",
+  "title": "The Wrong Text",
+  "lines": [
+    {
+      "speaker": "rohan",
+      "clip": "clip_1.mp4",
+      "text": "KAI, I accidentally texted love you to my boss."
+    },
+    {
+      "speaker": "kai",
+      "clip": "clip_2.mp4",
+      "text": "Good news. He replied."
+    },
+    {
+      "speaker": "rohan",
+      "clip": "clip_3.mp4",
+      "text": "What did he say?"
+    },
+    {
+      "speaker": "kai",
+      "clip": "clip_4.mp4",
+      "text": "See you at eight. Also, he changed your job title."
+    }
+  ]
+}

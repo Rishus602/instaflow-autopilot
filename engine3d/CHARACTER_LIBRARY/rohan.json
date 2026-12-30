@@ -1,0 +1,34 @@
+{
+  "id": "rohan",
+  "displayName": "Rohan",
+  "role": "Lead creator / relatable human protagonist",
+  "version": "1.0.0",
+  "locked": true,
+  "body": {
+    "style": "stylized_low_poly",
+    "headScale": [0.84, 0.86, 0.78],
+    "headCornerRadius": 0.28,
+    "torsoScale": [1.18, 1.05, 0.62],
+    "shoulderHeight": 0.96
+  },
+  "appearance": {
+    "skinColor": "#d99d76",
+    "hairStyle": "swept_back_low_poly",
+    "hairColor": "#18151d",
+    "outfit": "cobalt_hoodie_collar_puff",
+    "outfitColor": "#2563eb",
+    "accessories": ["round_brass_glasses"]
+  },
+  "rig": {
+    "bones": ["root", "torso", "head_pivot", "eye_l", "eye_r", "mouth"],
+    "blinkIntervalSec": 3.4,
+    "blinkDurationSec": 0.14,
+    "expressions": ["neutral", "curious", "shocked", "deadpan", "smirk"]
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "nPczCjzI2devNBz1zQrb",
+    "voiceName": "Brian - Deep, Resonant",
+    "modelId": "eleven_multilingual_v2"
+  }
+}

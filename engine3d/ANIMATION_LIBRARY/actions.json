@@ -1,0 +1,8 @@
+{
+  "blink": { "curve": "pulse_drop", "scaleYMin": 0.12, "durationSec": 0.14 },
+  "hover": { "curve": "sine", "axis": "y", "amplitude": 0.085, "freq": 2.1 },
+  "nod_talk": { "curve": "sine", "axis": "rotX", "amplitude": 0.04, "freq": 11.0 },
+  "lip_sync": { "curve": "abs_sine", "axis": "scaleY", "min": 0.65, "range": 1.9, "freq": 19.0 },
+  "halo_spin": { "curve": "linear", "axis": "rotZ", "speedRadPerSec": 1.1 },
+  "camera_breathe": { "curve": "sine", "amplitudeY": 0.025, "pushInZ": 0.22 }
+}

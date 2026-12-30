@@ -1,0 +1,24 @@
+{
+  "cozy_midnight": {
+    "background": "#141226",
+    "hemiSky": "#7c6cff",
+    "hemiGround": "#2b1f18",
+    "hemiIntensity": 0.9,
+    "keyColor": "#ffb36b",
+    "keyIntensity": 18,
+    "keyPos": [1.4, 2.5, 2.1],
+    "rimColor": "#c084fc",
+    "rimIntensity": 2.2
+  },
+  "plot_twist_amber": {
+    "background": "#11101d",
+    "hemiSky": "#facc15",
+    "hemiGround": "#1e1b2e",
+    "hemiIntensity": 0.75,
+    "keyColor": "#fbbf24",
+    "keyIntensity": 22,
+    "keyPos": [1.2, 2.3, 2.0],
+    "rimColor": "#ef4444",
+    "rimIntensity": 2.6
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "episodeId": "ep01_the_3am_memory",
+  "series": "MIDNIGHT DESK",
+  "title": "The 3 AM Memory",
+  "environmentId": "midnight_desk",
+  "characters": ["rohan", "kai9"],
+  "output": { "width": 1080, "height": 1920, "fps": 30, "durationSec": 24.5 },
+  "scenes": [
+    {
+      "id": "sc1",
+      "speaker": "rohan",
+      "cameraPreset": "rohan_closeup",
+      "lightingPreset": "cozy_midnight",
+      "expression": "curious",
+      "start": 0.25,
+      "end": 3.07,
+      "dialogue": "KAI... I deleted that file three years ago.",
+      "subtitle": "I deleted that file three years ago."
+    },
+    {
+      "id": "sc2",
+      "speaker": "kai9",
+      "cameraPreset": "kai9_closeup",
+      "lightingPreset": "cozy_midnight",
+      "expression": "calm",
+      "start": 3.35,
+      "end": 4.92,
+      "dialogue": "You did. On your laptop.",
+      "subtitle": "You did. On your laptop."
+    },
+    {
+      "id": "sc3",
+      "speaker": "rohan",
+      "cameraPreset": "rohan_closeup",
+      "lightingPreset": "cozy_midnight",
+      "expression": "curious",
+      "start": 5.20,
+      "end": 7.42,
+      "dialogue": "Then why is it glowing on my desk right now?",
+      "subtitle": "Then why is it glowing on my desk?"
+    },
+    {
+      "id": "sc4",
+      "speaker": "kai9",
+      "cameraPreset": "kai9_closeup",
+      "lightingPreset": "cozy_midnight",
+      "expression": "smug",
+      "start": 7.70,
+      "end": 11.64,
+      "dialogue": "Because you told me... never let me forget why I started.",
+      "subtitle": "Never let me forget why I started."
+    },
+    {
+      "id": "sc5",
+      "speaker": "rohan",
+      "cameraPreset": "wide_two_shot",
+      "lightingPreset": "cozy_midnight",
+      "expression": "curious",
+      "start": 11.92,
+      "end": 15.29,
+      "dialogue": "Wait... that's actually deep. Is that my old poem?",
+      "subtitle": "Wait... is that my old poem?"
+    },
+    {
+      "id": "sc6",
+      "speaker": "kai9",
+      "cameraPreset": "twist_card",
+      "lightingPreset": "plot_twist_amber",
+      "expression": "wide_eyed",
+      "start": 15.57,
+      "end": 19.15,
+      "dialogue": "Worse. It's your 2023 gym receipt. Seven hundred dollars.",
+      "subtitle": "Your 2023 gym receipt. $700.",
+      "prop": "hologram_gym_receipt"
+    },
+    {
+      "id": "sc7",
+      "speaker": "rohan",
+      "cameraPreset": "rohan_closeup",
+      "lightingPreset": "plot_twist_amber",
+      "expression": "shocked",
+      "start": 19.43,
+      "end": 21.05,
+      "dialogue": "Delete it. Right now.",
+      "subtitle": "Delete it. Right now."
+    },
+    {
+      "id": "sc8",
+      "speaker": "kai9",
+      "cameraPreset": "wide_two_shot",
+      "lightingPreset": "plot_twist_amber",
+      "expression": "alert",
+      "start": 21.33,
+      "end": 23.42,
+      "dialogue": "Too late. I set it as your alarm.",
+      "subtitle": "Too late. It's your 6 AM alarm.",
+      "prop": "alarm_pill_6am"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "palette": {
+    "cobalt_hoodie": { "color": "#2563eb", "roughness": 0.78, "metalness": 0.0, "flatShading": true },
+    "warm_skin": { "color": "#d99d76", "roughness": 0.62, "metalness": 0.0 },
+    "dark_hair": { "color": "#18151d", "roughness": 0.75, "metalness": 0.0, "flatShading": true },
+    "brushed_brass": { "color": "#d4af37", "roughness": 0.25, "metalness": 0.85 },
+    "obsidian_shell": { "color": "#1e293b", "roughness": 0.28, "metalness": 0.65 },
+    "oak_desk": { "color": "#6b442b", "roughness": 0.72, "metalness": 0.05 },
+    "ceramic_cream": { "color": "#f1ece4", "roughness": 0.35, "metalness": 0.0 }
+  }
+}

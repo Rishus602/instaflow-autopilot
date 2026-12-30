@@ -1,0 +1,35 @@
+{
+  "id": "kai9",
+  "displayName": "KAI-9",
+  "role": "Sarcastic floating desk AI companion",
+  "version": "1.0.0",
+  "locked": true,
+  "body": {
+    "style": "chamfered_obsidian_lantern_bot",
+    "scale": [0.76, 0.66, 0.64],
+    "cornerRadius": 0.24,
+    "hoverBaseY": 1.05,
+    "hoverAmplitude": 0.085
+  },
+  "appearance": {
+    "shellColor": "#1e293b",
+    "metalness": 0.65,
+    "roughness": 0.28,
+    "halo": { "color": "#d4af37", "radius": 0.60, "offsetY": -0.22 },
+    "visorColor": "#0b1120",
+    "eyeColorIdle": "#38bdf8",
+    "eyeColorTwist": "#facc15",
+    "eyeColorAlert": "#ef4444"
+  },
+  "rig": {
+    "bones": ["root", "body", "halo_ring", "eye_l", "eye_r", "antenna_orb"],
+    "blinkIntervalSec": 2.9,
+    "expressions": ["calm", "smug", "wide_eyed", "glitch", "alert"]
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "IKne3meq5aSn9XLyUdCD",
+    "voiceName": "Charlie - Crisp, Energetic",
+    "modelId": "eleven_multilingual_v2"
+  }
+}
