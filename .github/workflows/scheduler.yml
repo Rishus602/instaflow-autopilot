@@ -1,9 +1,9 @@
 name: 24/7 Free Instagram Live-Action Reels Autopilot
 
 on:
-  schedule:
-    # Runs every 15 minutes 24/7 on GitHub's free tier (even when your laptop is off)
-    - cron: "*/15 * * * *"
+  # Legacy Pixabay/Pexels/ElevenLabs workflow paused — ASHVOW27 now runs on
+  # ashvow27_autopilot.yml with real 3D Blender episodes & zero paid APIs.
+  # Keep manual trigger only so it stops spamming failed runs every 15 minutes.
   workflow_dispatch:
 
 jobs:
