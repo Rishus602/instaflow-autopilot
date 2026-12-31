@@ -18,12 +18,23 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check Meta Token Health, Pull Live Insights & Triage Comments
+      - name: Load ASHVOW27 Secrets (supports insta_env bundle OR 4 individual secrets)
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          INSTA_ENV_BUNDLE: ${{ secrets.insta_env }}
+          S_IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          S_IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          S_SUPA_URL: ${{ secrets.SUPABASE_URL }}
+          S_SUPA_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -n "$INSTA_ENV_BUNDLE" ]; then
+            printf '%s\n' "$INSTA_ENV_BUNDLE" | tr -d '\r' | grep -E '^(IG_USER_ID|INSTAGRAM_ACCESS_TOKEN|SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY)=' >> "$GITHUB_ENV"
+          fi
+          [ -n "$S_IG_USER_ID" ] && echo "IG_USER_ID=$S_IG_USER_ID" >> "$GITHUB_ENV"
+          [ -n "$S_IG_TOKEN" ] && echo "INSTAGRAM_ACCESS_TOKEN=$S_IG_TOKEN" >> "$GITHUB_ENV"
+          [ -n "$S_SUPA_URL" ] && echo "SUPABASE_URL=$S_SUPA_URL" >> "$GITHUB_ENV"
+          [ -n "$S_SUPA_KEY" ] && echo "SUPABASE_SERVICE_ROLE_KEY=$S_SUPA_KEY" >> "$GITHUB_ENV"
+
+      - name: Check Meta Token Health, Pull Live Insights & Triage Comments
         run: |
           node 3D-THRILLER-STUDIO/scripts/ig_autopilot.mjs token-health
           node 3D-THRILLER-STUDIO/scripts/ig_autopilot.mjs insights
