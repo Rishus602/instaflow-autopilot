@@ -74,18 +74,19 @@ function writeJson(name, obj) {
   return out;
 }
 
-function classifyComment(text) {
+function classifyComment(text, username = "") {
+  if ((username || "").toLowerCase() === "ashvow27") return "self_pinned";
   const t = (text || "").toLowerCase();
   if (/http|www\.|crypto|dm me|free followers|promo|whatsapp\s*\+?\d/.test(t)) return "spam";
-  if (/kill|die|hate|idiot|scam|lawsuit|copyright/.test(t)) return "sensitive";
-  if (/\?|when|how|part\s*2|episode\s*2|ep\s*2|next|who/.test(t)) return "question";
+  if (/\b(kill|die|hate|idiot|scam|lawsuit|copyright)\b/.test(t)) return "sensitive";
+  if (/\?|when|how|part\s*\d+|episode\s*\d+|ep\s*\d+|next|who|why|yellow|teal|real|copy|zeno|aarav/.test(t)) return "question";
   return "genuine";
 }
 
 function draftReply(cat, username) {
-  if (cat === "spam" || cat === "sensitive") return null;
-  if (cat === "question") return `@${username} Episode 2 drops soon — Zeno's story is just getting started! Stay tuned at 3:00 AM.`;
-  return `@${username} Appreciate you watching! More clues are hidden in Episode 2.`;
+  if (cat === "spam" || cat === "sensitive" || cat === "self_pinned") return null;
+  if (cat === "question") return `@${username} Good catch! Watch the shadows closely — the next episode drops at 8 PM IST and connects every clue.`;
+  return `@${username} Thanks for watching the 3:00 AM series! Drop your theory — more clues are coming in the next episode.`;
 }
 
 async function cmdTokenHealth() {
@@ -165,7 +166,7 @@ async function cmdComments() {
   for (const m of mediaRes.data.data || []) {
     const cRes = await graphGet(`${m.id}/comments?fields=id,username,text,timestamp,like_count&limit=50`);
     for (const c of cRes.data?.data || []) {
-      const category = classifyComment(c.text);
+      const category = classifyComment(c.text, c.username);
       all.push({
         media_id: m.id,
         permalink: m.permalink,
